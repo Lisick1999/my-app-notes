@@ -1,14 +1,13 @@
 import React, {
 	createContext,
 	useState,
-	useContext,
 	type ReactNode,
 	useEffect,
 } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Note } from '../db';
 
-interface NotesContextType {
+export interface NotesContextType {
 	notes: Note[];
 	currentNote: Note | null;
 	draftNote: Note | null;
@@ -22,7 +21,7 @@ interface NotesContextType {
 	setSearchQuery: (query: string) => void;
 }
 
-const NotesContext = createContext<NotesContextType | undefined>(undefined);
+export const NotesContext = createContext<NotesContextType | undefined>(undefined);
 
 export const NotesProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [currentNote, setCurrentNote] = useState<Note | null>(null);
@@ -111,10 +110,4 @@ export const NotesProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 			{children}
 		</NotesContext.Provider>
 	);
-};
-
-export const useNotes = () => {
-	const context = useContext(NotesContext);
-	if (!context) throw new Error('useNotes необходимо использовать внутри NotesProvider');
-	return context;
 };

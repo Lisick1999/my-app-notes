@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button, Group, Modal, Stack, TextInput, Title, Text } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { useNotes } from '../context/NotesContext';
 import SimpleMDE from 'react-simplemde-editor';
 import 'easymde/dist/easymde.min.css';
 import ReactMarkdown from 'react-markdown';
 import rehypePrismPlus from 'rehype-prism-plus';
 import remarkGfm from 'remark-gfm';
 import 'prism-themes/themes/prism-one-dark.css';
+import {useNotes} from "../hooks/useNotes.ts";
 
 export default function Workspace() {
 	const { currentNote, draftNote, updateDraft, saveDraft, deleteNote } = useNotes();

@@ -11,7 +11,9 @@ export default function LoginPage() {
 	});
 
 	const handleSubmit = (values: typeof form.values) => {
-		if (login(values.username, values.password)) {
+        const isSuccessfullyLoggedIn = login(values.username, values.password);
+
+		if (isSuccessfullyLoggedIn) {
 			navigate('/');
 		} else {
 			alert('Неверные данные пользователя');

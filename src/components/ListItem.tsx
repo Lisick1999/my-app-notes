@@ -1,6 +1,6 @@
 import { Text, Group } from '@mantine/core';
-import { useNotes } from '../context/NotesContext';
 import type { Note } from '../db.ts';
+import {useNotes} from "../hooks/useNotes.ts";
 
 interface ListItemProps {
 	note: Note;

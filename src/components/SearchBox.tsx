@@ -1,5 +1,5 @@
 import { TextInput } from '@mantine/core';
-import { useNotes } from '../context/NotesContext';
+import {useNotes} from "../hooks/useNotes.ts";
 
 export default function SearchBox() {
 	const { searchQuery, setSearchQuery } = useNotes();
